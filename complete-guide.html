@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burp Suite Docs Hub | Complete Guide</title>
+  <meta name="description" content="Complete Burp Suite guide for beginners with practical workflow, core theory, and tool-by-tool walkthrough." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="Burp Docs Home">
+        <span class="brand-text">
+          <strong>Burp Suite Docs Hub</strong>
+          <span>Secure Worldz Learning Portal</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="installation.html">Installation and Setup Guide</a>
+        <a href="complete-guide.html">Complete Guide</a>
+        <a href="about.html">About Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero" data-reveal>
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Burp Suite Documentation</span>
+            <h1>Complete Burp Suite Guide</h1>
+            <p>
+              This is a complete learning document, not a short article.
+              Read it in order, practice each part, and treat every section as a skill milestone.
+            </p>
+            <ul class="hero-list">
+              <li>Each part has goals, actions, and expected outcomes</li>
+              <li>Only practical theory that helps real testing work</li>
+              <li>Mastery path designed for daily progress</li>
+            </ul>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">Practice on Web Security Academy</a>
+              <a class="btn btn-secondary" href="installation.html">Check Setup Again</a>
+            </div>
+          </div>
+
+          <figure class="hero-media" data-reveal style="--delay:120ms;">
+            <img src="assets/images/proxy-history.png" alt="Burp proxy history practical workflow" loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="section-heading">
+          <span class="section-mark" aria-hidden="true"></span>
+          <div>
+            <h2>Part 1: Introduction</h2>
+            <p>Learning objective: understand Burp’s purpose and the minimum theory required to begin testing correctly.</p>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <article class="card" data-reveal style="--delay:50ms;">
+            <h3>What Is Burp Suite</h3>
+            <p>
+              Burp Suite is a web security testing platform used to inspect, modify, and replay HTTP/HTTPS traffic
+              between browser and web application.
+            </p>
+          </article>
+
+          <article class="card" data-reveal style="--delay:110ms;">
+            <h3>HTTP Request & Response Basics</h3>
+            <p>
+              Learn methods (<span class="code-inline">GET</span>, <span class="code-inline">POST</span>), headers,
+              body, cookies, status codes, and how browser-server communication actually works.
+            </p>
+          </article>
+
+          <article class="card" data-reveal style="--delay:170ms;">
+            <h3>Authentication, Sessions, and Input Validation</h3>
+            <p>
+              Learn login/session behavior, token handling, and how unsafe input processing leads to vulnerabilities.
+              Burp helps validate these trust boundaries in practical testing.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="section-heading">
+          <span class="section-mark" aria-hidden="true"></span>
+          <div>
+            <h2>Part 2: Study Method</h2>
+            <p>Learning objective: follow a repeatable daily routine so your skill improves every week.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <article class="panel" data-reveal style="--delay:60ms;">
+            <h3 style="margin-top:0;">Daily 45-Minute Flow</h3>
+            <ul class="checklist">
+              <li>10 min: Read one concept block from this page.</li>
+              <li>25 min: Practice the same concept in a lab.</li>
+              <li>10 min: Write notes of what worked and what failed.</li>
+            </ul>
+          </article>
+
+          <article class="panel" data-reveal style="--delay:120ms;">
+            <h3 style="margin-top:0;">Mastery Rule</h3>
+            <ul class="checklist">
+              <li>Repeat one vulnerability type until you can reproduce it consistently.</li>
+              <li>Do not rush tools; focus on request/response understanding first.</li>
+              <li>Keep a personal checklist and update it after every lab.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="panel">
+          <h3 style="margin-top:0;">Part 2 Checkpoint</h3>
+          <ul class="checklist">
+            <li>You have a fixed daily schedule for reading and lab practice.</li>
+            <li>You keep notes of payloads, responses, and lessons learned.</li>
+            <li>You can explain what changed in each request test.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="section-heading">
+          <span class="section-mark" aria-hidden="true"></span>
+          <div>
+            <h2>Part 3: Practical Workflow</h2>
+            <p>Learning objective: follow one professional testing workflow from reconnaissance to validated finding.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="steps">
+            <article class="step" data-reveal style="--delay:40ms;">
+              <span class="step-index">1</span>
+              <div>
+                <h3>Map the Application</h3>
+                <p>Browse through Burp Proxy and collect all visible endpoints in Target/site map before testing.</p>
+              </div>
+            </article>
+            <article class="step" data-reveal style="--delay:90ms;">
+              <span class="step-index">2</span>
+              <div>
+                <h3>Pick an Important Request</h3>
+                <p>Prioritize requests that change data, expose sensitive output, or enforce access decisions.</p>
+              </div>
+            </article>
+            <article class="step" data-reveal style="--delay:140ms;">
+              <span class="step-index">3</span>
+              <div>
+                <h3>Replay in Repeater</h3>
+                <p>Send request to Repeater, change one parameter at a time, then compare response differences.</p>
+              </div>
+            </article>
+            <article class="step" data-reveal style="--delay:190ms;">
+              <span class="step-index">4</span>
+              <div>
+                <h3>Automate Targeted Fuzzing</h3>
+                <p>Use Intruder with focused payload lists to detect weak input validation and hidden behavior.</p>
+              </div>
+            </article>
+            <article class="step" data-reveal style="--delay:240ms;">
+              <span class="step-index">5</span>
+              <div>
+                <h3>Validate and Report</h3>
+                <p>Reproduce impact, capture proof, and write clear remediation guidance with exact reproduction steps.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="panel">
+          <h3 style="margin-top:0;">Part 3 Common Mistakes to Avoid</h3>
+          <ul class="checklist">
+            <li>Changing many parameters at once and losing root-cause clarity.</li>
+            <li>Running Intruder without a clear hypothesis.</li>
+            <li>Reporting issues without reproduction evidence.</li>
+            <li>Skipping authorization checks on role-based endpoints.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="section-heading">
+          <span class="section-mark" aria-hidden="true"></span>
+          <div>
+            <h2>Part 4: Burp Tools Documentation</h2>
+            <p>Learning objective: know when to use each Burp tool and what outcome to expect.</p>
+          </div>
+        </div>
+
+        <div class="tool-grid">
+          <article class="tool-card" data-reveal style="--delay:40ms;">
+            <img src="assets/images/repeater-send.png" alt="Burp Proxy and site map" loading="lazy" />
+            <div class="tool-body">
+              <h3>Target + Proxy</h3>
+              <p>Use this first to capture traffic and understand the attack surface.</p>
+              <ul>
+                <li>Use Proxy HTTP history to identify endpoints.</li>
+                <li>Mark in-scope hosts and ignore noise.</li>
+                <li>Practice: map login, profile, search, and admin routes.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tool-card" data-reveal style="--delay:80ms;">
+            <img src="assets/images/repeater-main.png" alt="Burp Repeater testing" loading="lazy" />
+            <div class="tool-body">
+              <h3>Repeater</h3>
+              <p>Use this for controlled manual testing and behavior comparison.</p>
+              <ul>
+                <li>Change one variable at a time.</li>
+                <li>Compare status code, length, and response text.</li>
+                <li>Practice: IDOR checks and auth bypass experiments on labs.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tool-card" data-reveal style="--delay:120ms;">
+            <img src="assets/images/repeater-invalid.png" alt="Burp Intruder attack setup" loading="lazy" />
+            <div class="tool-body">
+              <h3>Intruder</h3>
+              <p>Use this for focused payload automation on selected parameters.</p>
+              <ul>
+                <li>Set positions carefully, avoid blind spraying.</li>
+                <li>Use smart payload sets based on test objective.</li>
+                <li>Practice: input validation and rate-limit behavior tests.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tool-card" data-reveal style="--delay:160ms;">
+            <img src="assets/images/repeater-history.png" alt="Burp Intruder response analysis" loading="lazy" />
+            <div class="tool-body">
+              <h3>Comparer + Decoder</h3>
+              <p>Use this to decode data and confirm subtle response differences.</p>
+              <ul>
+                <li>Decode JWT/base64/url encoded data.</li>
+                <li>Compare normal vs tampered responses.</li>
+                <li>Practice: detect small response differences in auth flows.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tool-card" data-reveal style="--delay:200ms;">
+            <img src="assets/images/repeater-string.png" alt="Burp Intruder result filtering" loading="lazy" />
+            <div class="tool-body">
+              <h3>Logger and Filtering</h3>
+              <p>Use this to reduce noise and focus only on high-value requests.</p>
+              <ul>
+                <li>Filter by method, status, MIME type, and keyword.</li>
+                <li>Tag interesting traffic for later reporting.</li>
+                <li>Practice: build a shortlist of top-risk endpoints.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tool-card" data-reveal style="--delay:240ms;">
+            <img src="assets/images/repeater-error.png" alt="Burp testing workflow in tabs" loading="lazy" />
+            <div class="tool-body">
+              <h3>Extensions + BApp Store</h3>
+              <p>Add selected extensions only when they clearly improve testing efficiency.</p>
+              <ul>
+                <li>Install trusted extensions from BApp Store.</li>
+                <li>Use extensions for JWT, auth, and passive checks.</li>
+                <li>Practice: compare native Burp result vs extension result.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tool-card" data-reveal style="--delay:280ms;">
+            <img src="assets/images/repeater-apache.png" alt="Burp certificate workflow" loading="lazy" />
+            <div class="tool-body">
+              <h3>Burp Browser + Certificate Trust</h3>
+              <p>Confirm trusted HTTPS interception before deep security testing.</p>
+              <ul>
+                <li>Use Burp browser for quick start.</li>
+                <li>Use Firefox setup for realistic user flows.</li>
+                <li>Practice: verify clean HTTPS capture without TLS errors.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tool-card" data-reveal style="--delay:320ms;">
+            <img src="assets/images/intercepted-request.png" alt="Firefox and Burp integrated setup" loading="lazy" />
+            <div class="tool-body">
+              <h3>Scanner (Pro) and Manual Validation</h3>
+              <p>Use scanner for coverage, then manually validate every significant finding.</p>
+              <ul>
+                <li>Run scoped scans only.</li>
+                <li>Validate every high/medium finding manually.</li>
+                <li>Practice: replicate scanner issue in Repeater before report.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="section-heading">
+          <span class="section-mark" aria-hidden="true"></span>
+          <div>
+            <h2>Part 5: 12-Week Mastery Plan</h2>
+            <p>Learning objective: build stable long-term ability through structured weekly execution.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <article class="panel" data-reveal style="--delay:50ms;">
+            <h3 style="margin-top:0;">Weeks 1-4: Foundation</h3>
+            <ul class="checklist">
+              <li>Install Burp and complete proxy + certificate setup.</li>
+              <li>Solve beginner Web Security Academy labs daily.</li>
+              <li>Learn HTTP, cookies, sessions, and auth mistakes.</li>
+              <li>Create a testing notebook with request/response samples.</li>
+            </ul>
+          </article>
+
+          <article class="panel" data-reveal style="--delay:110ms;">
+            <h3 style="margin-top:0;">Weeks 5-8: Intermediate</h3>
+            <ul class="checklist">
+              <li>Run focused Intruder tests and compare outcomes.</li>
+              <li>Practice access control and business logic testing.</li>
+              <li>Improve payload strategy instead of brute-force habits.</li>
+              <li>Write concise vulnerability reports with evidence.</li>
+            </ul>
+          </article>
+
+          <article class="panel" data-reveal style="--delay:170ms;">
+            <h3 style="margin-top:0;">Weeks 9-12: Advanced Workflow</h3>
+            <ul class="checklist">
+              <li>Combine scanner output with manual validation.</li>
+              <li>Use extensions responsibly for speed and consistency.</li>
+              <li>Build end-to-end methodology from recon to report.</li>
+              <li>Re-test old labs to measure improvement quality.</li>
+            </ul>
+          </article>
+
+          <article class="panel" data-reveal style="--delay:230ms;">
+            <h3 style="margin-top:0;">Mastery Mindset</h3>
+            <ul class="checklist">
+              <li>Authorized targets only. Always follow legal scope.</li>
+              <li>Quality beats quantity: validate deeply, not quickly.</li>
+              <li>Document everything and keep reproducible steps.</li>
+              <li>Stay consistent with daily practical lab time.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="panel">
+          <h3 style="margin-top:0;">Final Mastery Checklist</h3>
+          <ul class="checklist">
+            <li>You can set up Burp + browser from scratch without help.</li>
+            <li>You can run end-to-end testing workflow on a legal lab target.</li>
+            <li>You can write clear, reproducible findings with remediation notes.</li>
+            <li>You maintain a personal playbook for repeated testing tasks.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <p class="notice">
+          Ethical rule: This training is for lawful and authorized penetration testing only.
+          Never test real systems without explicit written permission.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://portswigger.net/web-security/all-labs" target="_blank" rel="noopener noreferrer">Start Labs Now</a>
+          <a class="btn btn-secondary" href="about.html">About Secure Worldz</a>
+        </div>
+      </section>
+
+      <footer class="footer" data-reveal>
+        <div class="footer-row">
+          <span>© <span data-year></span> Burp Suite Docs Hub</span>
+          <div class="mini-links">
+            <a href="index.html">Home</a>
+            <a href="installation.html">Installation</a>
+            <a href="about.html">About Us</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

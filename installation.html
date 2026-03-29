@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burp Suite Docs Hub | Installation and Setup Guide</title>
+  <meta name="description" content="GitHub-based Burp Suite installation and setup guide with Firefox proxy and certificate configuration." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="Burp Docs Home">
+        <span class="brand-text">
+          <strong>Burp Suite Docs Hub</strong>
+          <span>Secure Worldz Learning Portal</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="installation.html">Installation and Setup Guide</a>
+        <a href="complete-guide.html">Complete Guide</a>
+        <a href="about.html">About Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero" data-reveal>
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Installation and Setup Guide</span>
+            <h1>Installation Documentation (Easy and Complete)</h1>
+            <p>
+              This page gives a complete setup path from download to traffic interception verification.
+              Follow each part in order and check the expected result after every stage.
+            </p>
+            <ul class="hero-list">
+              <li>Part 1: Download and extract repository files</li>
+              <li>Part 2: Install using your OS-specific path</li>
+              <li>Part 3: Configure proxy + certificate in Firefox</li>
+            </ul>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://github.com/xiv3r/Burpsuite-Professional" target="_blank" rel="noopener noreferrer">Open GitHub Repo</a>
+              <a class="btn btn-secondary" href="https://codeload.github.com/xiv3r/Burpsuite-Professional/zip/refs/heads/main" target="_blank" rel="noopener noreferrer">Direct ZIP Download</a>
+            </div>
+          </div>
+
+          <figure class="hero-media" data-reveal style="--delay:120ms;">
+            <img src="assets/images/scope-history.png" alt="Burpsuite Professional setup workspace preview" loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <p class="notice">
+          Legal note: Use Burp Suite only for authorized testing and use valid licenses for Burp Professional.
+          This guide covers setup workflow only and does not include license bypassing.
+        </p>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="section-heading">
+          <span class="section-mark" aria-hidden="true"></span>
+          <div>
+            <h2>Part 1: Download and Prepare Files</h2>
+            <p>Start here. Finish these 3 actions before OS installation steps.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="steps">
+            <article class="step" data-reveal style="--delay:40ms;">
+              <span class="step-index">1</span>
+              <div>
+                <h3>Search and Open the Repository</h3>
+                <p>Open <a href="https://github.com/xiv3r/Burpsuite-Professional" target="_blank" rel="noopener noreferrer">github.com/xiv3r/Burpsuite-Professional</a> in your browser.</p>
+              </div>
+            </article>
+
+            <article class="step" data-reveal style="--delay:90ms;">
+              <span class="step-index">2</span>
+              <div>
+                <h3>Install ZIP via Code Button</h3>
+                <p>Click <span class="code-inline">Code</span> then <span class="code-inline">Download ZIP</span> to get all setup files.</p>
+              </div>
+            </article>
+
+            <article class="step" data-reveal style="--delay:140ms;">
+              <span class="step-index">3</span>
+              <div>
+                <h3>Extract Folder and Choose Your OS Files</h3>
+                <p>Extract the ZIP. Inside the folder, select the installer path that matches your operating system.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="media-grid" style="margin-top:1rem;">
+            <figure class="media-frame" data-reveal style="--delay:80ms;">
+              <img src="assets/images/repo-folder-screenshot.png" alt="Extracted Burpsuite Professional folder" loading="lazy" />
+              <figcaption class="caption">Extracted folder with all OS files</figcaption>
+            </figure>
+            <figure class="media-frame" data-reveal style="--delay:140ms;">
+              <img src="assets/images/launcher.jpg" alt="Launcher setup preview" loading="lazy" />
+              <figcaption class="caption">Launcher and shortcut style preview</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="section-heading">
+          <span class="section-mark" aria-hidden="true"></span>
+          <div>
+            <h2>Part 2: Pre-Install Checklist</h2>
+            <p>Complete these checks once to avoid common setup failures.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <article class="panel" data-reveal style="--delay:60ms;">
+            <h3 style="margin-top:0;">System Checklist</h3>
+            <ul class="checklist">
+              <li>Keep stable internet during install scripts.</li>
+              <li>Run command shell with admin/sudo privileges.</li>
+              <li>Temporarily disable conflicting local proxies/VPN tools if needed.</li>
+              <li>Use one browser profile dedicated for Burp testing.</li>
+            </ul>
+          </article>
+
+          <article class="panel" data-reveal style="--delay:120ms;">
+            <h3 style="margin-top:0;">Expected Result After Setup</h3>
+            <ul class="checklist">
+              <li>Burp application launches successfully.</li>
+              <li>Proxy is set to <span class="code-inline">127.0.0.1:8080</span>.</li>
+              <li>HTTPS pages open without certificate warning.</li>
+              <li>Requests appear in Burp Proxy HTTP history.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="section-heading">
+          <span class="section-mark" aria-hidden="true"></span>
+          <div>
+            <h2>Part 3: Install by Operating System</h2>
+            <p>Pick one box based on your OS and complete every command in order.</p>
+          </div>
+        </div>
+
+        <div class="doc-grid">
+          <article class="doc-box" data-reveal style="--delay:40ms;">
+            <header class="doc-head">
+              <h3>Linux Installation</h3>
+              <span class="chip">Script Install</span>
+            </header>
+            <div class="doc-body">
+              <p>Linux install command from repository guide:</p>
+              <pre>sudo apt update && sudo apt install -y wget
+wget -qO- https://raw.githubusercontent.com/xiv3r/Burpsuite-Professional/main/install.sh | sudo bash</pre>
+              <p style="margin-top:0.7rem;">Run Burp:</p>
+              <pre>burpsuitepro</pre>
+            </div>
+          </article>
+
+          <article class="doc-box" data-reveal style="--delay:100ms;">
+            <header class="doc-head">
+              <h3>Windows Installation</h3>
+              <span class="chip">PowerShell</span>
+            </header>
+            <div class="doc-body">
+              <p>Create <span class="code-inline">C:\Burp</span>, move extracted files, then run:</p>
+              <pre>Set-ExecutionPolicy -ExecutionPolicy bypass -Scope process
+cd C:\Burp
+./install.ps1</pre>
+              <p style="margin-top:0.7rem;">After installation, create desktop shortcut for launcher file.</p>
+            </div>
+          </article>
+
+          <article class="doc-box" data-reveal style="--delay:160ms;">
+            <header class="doc-head">
+              <h3>macOS Installation</h3>
+              <span class="chip">Shell Script</span>
+            </header>
+            <div class="doc-body">
+              <p>Install dependencies, then execute the macOS script:</p>
+              <pre>brew install git openjdk@17
+curl -fsSL https://raw.githubusercontent.com/xiv3r/Burpsuite-Professional/main/install_macos.sh | bash</pre>
+              <p style="margin-top:0.7rem;">Optional shortcut:</p>
+              <pre>chmod +x burp
+sudo cp burp /usr/local/bin/burp</pre>
+            </div>
+          </article>
+
+          <article class="doc-box" data-reveal style="--delay:220ms;">
+            <header class="doc-head">
+              <h3>NixOS Installation</h3>
+              <span class="chip">Flake Input</span>
+            </header>
+            <div class="doc-body">
+              <p>Add repository flake input, then use package in your Nix config:</p>
+              <pre>inputs.burpsuitepro = {
+  type = "github";
+  owner = "xiv3r";
+  repo = "Burpsuite-Professional";
+};</pre>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="section-heading">
+          <span class="section-mark" aria-hidden="true"></span>
+          <div>
+            <h2>Part 4: Firefox Proxy Configuration</h2>
+            <p>Configure Firefox to send web traffic through Burp Proxy.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="steps">
+            <article class="step" data-reveal style="--delay:40ms;">
+              <span class="step-index">1</span>
+              <div>
+                <h3>Open Preferences</h3>
+                <p>Open Firefox menu and go to Preferences/Settings.</p>
+              </div>
+            </article>
+            <article class="step" data-reveal style="--delay:90ms;">
+              <span class="step-index">2</span>
+              <div>
+                <h3>Network Proxy Settings</h3>
+                <p>Scroll to Network Proxy and click <span class="code-inline">Settings</span>.</p>
+              </div>
+            </article>
+            <article class="step" data-reveal style="--delay:140ms;">
+              <span class="step-index">3</span>
+              <div>
+                <h3>Manual Proxy Configuration</h3>
+                <p>Set HTTP Proxy <span class="code-inline">127.0.0.1</span>, Port <span class="code-inline">8080</span>, and enable all protocols.</p>
+              </div>
+            </article>
+            <article class="step" data-reveal style="--delay:190ms;">
+              <span class="step-index">4</span>
+              <div>
+                <h3>Clear No Proxy Field</h3>
+                <p>Empty the “No proxy for” field and save.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="media-grid" style="margin-top:1rem;">
+            <figure class="media-frame" data-reveal style="--delay:80ms;">
+              <img src="assets/images/firefox-proxy-1.jpg" alt="Firefox preferences menu" loading="lazy" />
+              <figcaption class="caption">Open Firefox preferences</figcaption>
+            </figure>
+            <figure class="media-frame" data-reveal style="--delay:120ms;">
+              <img src="assets/images/firefox-proxy-2.jpg" alt="Firefox network proxy settings button" loading="lazy" />
+              <figcaption class="caption">Open Network Proxy settings</figcaption>
+            </figure>
+            <figure class="media-frame" data-reveal style="--delay:160ms;">
+              <img src="assets/images/firefox-proxy-3.jpg" alt="Firefox manual proxy configuration" loading="lazy" />
+              <figcaption class="caption">Set 127.0.0.1:8080 and all protocols</figcaption>
+            </figure>
+            <figure class="media-frame" data-reveal style="--delay:200ms;">
+              <img src="assets/images/firefox-proxy-4.jpg" alt="Clear no proxy field in Firefox" loading="lazy" />
+              <figcaption class="caption">Clear no-proxy list and save</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="section-heading">
+          <span class="section-mark" aria-hidden="true"></span>
+          <div>
+            <h2>Part 5: Install Burp CA Certificate</h2>
+            <p>This step enables HTTPS interception without browser trust errors.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="steps">
+            <article class="step" data-reveal style="--delay:40ms;">
+              <span class="step-index">1</span>
+              <div>
+                <h3>Download CA Certificate</h3>
+                <p>With Burp running, open <span class="code-inline">http://burpsuite</span> and click <span class="code-inline">CA Certificate</span>.</p>
+              </div>
+            </article>
+            <article class="step" data-reveal style="--delay:90ms;">
+              <span class="step-index">2</span>
+              <div>
+                <h3>Open Certificate Manager</h3>
+                <p>Firefox → Privacy & Security → Certificates → View Certificates.</p>
+              </div>
+            </article>
+            <article class="step" data-reveal style="--delay:140ms;">
+              <span class="step-index">3</span>
+              <div>
+                <h3>Import in Authorities Tab</h3>
+                <p>Click Import, select downloaded Burp certificate.</p>
+              </div>
+            </article>
+            <article class="step" data-reveal style="--delay:190ms;">
+              <span class="step-index">4</span>
+              <div>
+                <h3>Trust Certificate for Websites</h3>
+                <p>Enable “This certificate can identify websites”, then restart Firefox.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="media-grid" style="margin-top:1rem;">
+            <figure class="media-frame" data-reveal style="--delay:80ms;">
+              <img src="assets/images/firefox-cert-1.jpg" alt="Download Burp CA certificate" loading="lazy" />
+              <figcaption class="caption">Download CA certificate from burpsuite page</figcaption>
+            </figure>
+            <figure class="media-frame" data-reveal style="--delay:120ms;">
+              <img src="assets/images/firefox-cert-2.jpg" alt="Open Firefox preferences" loading="lazy" />
+              <figcaption class="caption">Open Firefox preferences/options</figcaption>
+            </figure>
+            <figure class="media-frame" data-reveal style="--delay:160ms;">
+              <img src="assets/images/firefox-cert-3.jpg" alt="View certificates in Firefox" loading="lazy" />
+              <figcaption class="caption">Open View Certificates</figcaption>
+            </figure>
+            <figure class="media-frame" data-reveal style="--delay:200ms;">
+              <img src="assets/images/firefox-cert-4.jpg" alt="Import certificate into authorities" loading="lazy" />
+              <figcaption class="caption">Import certificate in Authorities tab</figcaption>
+            </figure>
+            <figure class="media-frame" data-reveal style="--delay:240ms;">
+              <img src="assets/images/firefox-cert-5.jpg" alt="Trust certificate for websites" loading="lazy" />
+              <figcaption class="caption">Enable website trust checkbox</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="section-heading">
+          <span class="section-mark" aria-hidden="true"></span>
+          <div>
+            <h2>Part 6: Quick Troubleshooting</h2>
+            <p>Use these checks first before reinstalling.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <ul class="checklist">
+            <li>No requests in Burp: verify proxy listener is running on <span class="code-inline">127.0.0.1:8080</span>.</li>
+            <li>HTTPS warning persists: remove old Burp CA from Firefox, import the new one again.</li>
+            <li>Install script fails: run terminal as admin/sudo and retry with stable internet.</li>
+            <li>App does not start: confirm Java/OpenJDK version as required by your chosen setup path.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="panel">
+          <h3 style="margin-top:0;">Part 7: Final Verification (Must Pass)</h3>
+          <ul class="checklist">
+            <li>Open a website in Firefox and confirm it appears in Burp HTTP history.</li>
+            <li>Send one request to Repeater and replay it successfully.</li>
+            <li>No browser certificate warning appears on HTTPS pages.</li>
+            <li>Burp remains stable for at least 5 minutes during testing.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" data-reveal>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="complete-guide.html">Continue to Complete Guide</a>
+          <a class="btn btn-secondary" href="index.html">Back to Home</a>
+        </div>
+      </section>
+
+      <footer class="footer" data-reveal>
+        <div class="footer-row">
+          <span>© <span data-year></span> Burp Suite Docs Hub</span>
+          <div class="mini-links">
+            <a href="index.html">Home</a>
+            <a href="complete-guide.html">Complete Guide</a>
+            <a href="about.html">About Us</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
